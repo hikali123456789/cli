@@ -237,7 +237,10 @@ export async function fileExists(name: string): Promise<boolean> {
       return true;
     }
 
-    const extension = name.split('.')[1];
+    // Get the last segment after the last dot to handle multi-dot filenames
+    // e.g., 'my.asyncapi.yaml' should yield 'yaml', not 'asyncapi'
+    const splitParts = name.split('.');
+    const extension = splitParts.length > 1 ? splitParts.pop() : '';
 
     const allowedExtenstion = ['yml', 'yaml', 'json'];
 
